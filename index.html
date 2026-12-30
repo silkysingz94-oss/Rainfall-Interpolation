@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,461 +14,251 @@
 
 <style>
 :root{
---red:#CE1126;
---blue:#0C1C8C;
---green:#3A7728;
---bg:#f1f4f8;
---border:#dce3ec;
+ --red:#CE1126;--blue:#0C1C8C;--green:#3A7728;
+ --bg:#f1f4f8;--border:#dce3ec;
 }
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial, sans-serif;
-background:var(--bg);
-color:#172033;
-overflow:hidden;
-}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#172033;overflow:hidden}
 header{
-height:65px;
-display:flex;
-align-items:center;
-padding:10px 18px;
-background:linear-gradient(90deg,#CE1126 0 33.33%,white 33.33% 66.66%,#0C1C8C 66.66%);
+ height:65px;display:flex;align-items:center;padding:10px 18px;
+ background:linear-gradient(90deg,#CE1126 0 33.33%,white 33.33% 66.66%,#0C1C8C 66.66%);
 }
-.brand{
-background:white;
-padding:8px 13px;
-border-radius:8px;
-}
-.brand strong{
-color:var(--blue);
-font-size:14px;
-letter-spacing:1px;
-}
-.brand small{
-display:block;
-font-size:10px;
-color:#475569;
-margin-top:3px;
-}
-.header-right{
-margin-left:auto;
-background:#ffffffed;
-padding:8px;
-font-size:10px;
-border-radius:7px;
-text-align:right;
-}
-main{
-height:calc(100vh - 65px);
-display:grid;
-grid-template-columns:1fr 1fr 1fr;
-gap:9px;
-padding:9px;
-}
-.panel{
-background:white;
-border:1px solid var(--border);
-border-radius:10px;
-display:flex;
-flex-direction:column;
-min-width:0;
-min-height:0;
-overflow:hidden;
-}
-.panel-header{
-padding:12px;
-border-bottom:1px solid var(--border);
-}
-.panel-header h3{
-font-size:12px;
-color:var(--blue);
-margin:0 0 4px;
-}
-.panel-header p{
-font-size:10px;
-color:#64748b;
-margin:0;
-}
-.scroll{
-overflow-y:auto;
-overflow-x:hidden;
-padding:12px;
-flex:1;
-min-height:0;
-}
+.brand{background:white;padding:8px 13px;border-radius:8px}
+.brand strong{color:var(--blue);font-size:14px;letter-spacing:1px}
+.brand small{display:block;font-size:10px;color:#475569;margin-top:3px}
+.header-right{margin-left:auto;background:#ffffffed;padding:8px;font-size:10px;border-radius:7px;text-align:right}
+main{height:calc(100vh - 65px);display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;padding:9px}
+.panel{background:white;border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+.panel-header{padding:12px;border-bottom:1px solid var(--border)}
+.panel-header h3{font-size:12px;color:var(--blue);margin:0 0 4px}
+.panel-header p{font-size:10px;color:#64748b;margin:0}
+.scroll{overflow-y:auto;overflow-x:hidden;padding:12px;flex:1;min-height:0}
 .section{margin-bottom:16px}
-.section h4{
-font-size:11px;
-color:#475569;
-text-transform:uppercase;
-letter-spacing:.5px;
-}
-label{
-font-size:10px;
-display:block;
-margin:9px 0 4px;
-}
-select,input{
-width:100%;
-padding:8px;
-border:1px solid #cbd5e1;
-border-radius:6px;
-background:white;
-font-size:11px;
-}
-button{
-background:var(--blue);
-color:white;
-border:0;
-padding:9px;
-border-radius:6px;
-font-size:11px;
-cursor:pointer;
-}
-button:disabled{opacity:.6}
-.status{
-font-size:10px;
-padding:9px;
-background:#eff6ff;
-border-radius:7px;
-line-height:1.5;
-margin-top:8px;
-white-space:pre-wrap;
-}
-.hint{
-font-size:10px;
-color:#64748b;
-background:#f8fafc;
-border:1px solid var(--border);
-border-radius:7px;
-padding:9px;
-line-height:1.5;
-}
-.row{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:8px;
-}
-#map{
-height:100%;
-width:100%;
-}
-.map-wrap{
-position:relative;
-flex:1;
-min-height:0;
-}
-.map-title{
-position:absolute;
-top:10px;
-left:10px;
-z-index:500;
-background:#ffffffed;
-padding:9px;
-border-radius:7px;
-font-size:10px;
-}
-.map-title strong{
-display:block;
-color:var(--blue);
-margin-bottom:4px;
-}
-.legend{
-position:absolute;
-bottom:20px;
-left:10px;
-z-index:500;
-background:#ffffffed;
-padding:9px;
-font-size:10px;
-border-radius:7px;
-}
-.gradient{
-height:10px;
-width:160px;
-background:linear-gradient(90deg,#313695,#4575b4,#abd9e9,#ffffbf,#fdae61,#a50026);
-margin:6px 0;
-}
-.kpis{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:8px;
-}
-.kpi{
-border:1px solid var(--border);
-border-radius:8px;
-padding:10px;
-}
-.kpi small{
-font-size:9px;
-color:#64748b;
-}
-.kpi strong{
-display:block;
-font-size:18px;
-color:var(--blue);
-margin-top:5px;
-}
-.chart{
-height:190px;
-margin:10px 0 16px;
-}
-table{
-width:100%;
-border-collapse:collapse;
-font-size:10px;
-}
-th,td{
-padding:7px;
-border-bottom:1px solid var(--border);
-text-align:left;
-}
+.section h4{font-size:11px;color:#475569;text-transform:uppercase;letter-spacing:.5px}
+label{font-size:10px;display:block;margin:9px 0 4px}
+select,input{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;background:white;font-size:11px}
+button{background:var(--blue);color:white;border:0;padding:9px;border-radius:6px;font-size:11px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.status,.hint{font-size:10px;padding:9px;background:#eff6ff;border-radius:7px;line-height:1.5;margin-top:8px;white-space:pre-wrap}
+.hint{background:#f8fafc;border:1px solid var(--border);color:#475569}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#map{height:100%;width:100%}
+.map-wrap{position:relative;flex:1;min-height:0}
+.map-title{position:absolute;top:10px;left:10px;z-index:500;background:#ffffffed;padding:9px;border-radius:7px;font-size:10px;max-width:75%}
+.map-title strong{display:block;color:var(--blue);margin-bottom:4px}
+.legend{position:absolute;bottom:20px;left:10px;z-index:500;background:#ffffffed;padding:9px;font-size:10px;border-radius:7px}
+.gradient{height:10px;width:160px;background:linear-gradient(90deg,#313695,#4575b4,#abd9e9,#ffffbf,#fdae61,#a50026);margin:6px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{border:1px solid var(--border);border-radius:8px;padding:10px}
+.kpi small{font-size:9px;color:#64748b}
+.kpi strong{display:block;font-size:18px;color:var(--blue);margin-top:5px}
+.chart{height:190px;margin:10px 0 16px}
+table{width:100%;border-collapse:collapse;font-size:10px}
+th,td{padding:7px;border-bottom:1px solid var(--border);text-align:left}
 th{background:#f8fafc}
-footer{
-font-size:9px;
-color:#64748b;
-padding:9px;
-text-align:center;
-}
+footer{font-size:9px;color:#64748b;padding:9px;text-align:center;line-height:1.6}
 @media(max-width:850px){
-body{overflow:auto}
-main{height:auto;display:flex;flex-direction:column}
-.panel{min-height:430px}
-.map-wrap{height:500px;flex:none}
+ body{overflow:auto}
+ main{height:auto;display:flex;flex-direction:column}
+ .panel{min-height:430px}
+ .map-wrap{height:500px;flex:none}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-<div class="brand">
-<strong>SILKYSINGZ</strong>
-<small>THE GAMBIA • RAINFALL INTERPOLATION INTELLIGENCE</small>
-</div>
-<div class="header-right">
-AUTOMATED RAINFALL RETRIEVAL<br>
-SPATIAL ANALYSIS • VALIDATION
-</div>
+ <div class="brand">
+  <strong>SILKYSINGZ GEOAI</strong>
+  <small>THE GAMBIA • RAINFALL INTERPOLATION INTELLIGENCE</small>
+ </div>
+ <div class="header-right">AUTOMATED RAINFALL RETRIEVAL<br>ADMINISTRATIVE AREA ANALYSIS</div>
 </header>
 
 <main>
 
-<!-- LEFT PANEL -->
+<!-- LEFT: CONTROLS -->
 <section class="panel">
-<div class="panel-header">
-<h3>01 / DATA & MODEL CONTROLS</h3>
-<p>Automatic online rainfall retrieval</p>
-</div>
+ <div class="panel-header">
+  <h3>01 / DATA & MODEL CONTROLS</h3>
+  <p>Administrative selection and online rainfall retrieval</p>
+ </div>
+ <div class="scroll">
 
-<div class="scroll">
+  <div class="section">
+   <h4>Administrative area selection</h4>
 
-<div class="section">
-<h4>Online rainfall data</h4>
+   <label>Local Government Area (LGA)</label>
+   <select id="lga"><option value="">Loading LGA list...</option></select>
 
-<label>Analysis year</label>
-<select id="year"></select>
+   <label>District</label>
+   <select id="district" disabled><option value="">All districts</option></select>
 
-<label>Rainfall dataset</label>
-<select id="dataset">
-<option value="era5">ERA5 Reanalysis</option>
-<option value="ecmwf_ifs">ECMWF IFS</option>
-</select>
+   <label>Ward</label>
+   <select id="ward" disabled><option value="">All wards</option></select>
 
-<div id="fetchStatus" class="status">
-Initializing online rainfall retrieval...
-</div>
-</div>
+   <div class="row">
+    <button id="resetArea" style="background:#475569">RESET AREA</button>
+    <button id="zoomArea">ZOOM TO AREA</button>
+   </div>
 
-<div class="section">
-<h4>Interpolation configuration</h4>
+   <div id="eaStatus" class="status">Loading Enumeration Area GeoJSON...</div>
+  </div>
 
-<label>Interpolation method</label>
-<select id="method">
-<option value="idw">Inverse Distance Weighting (IDW)</option>
-<option value="trend">Polynomial Trend</option>
-<option value="natural">Delaunay Natural Neighbour Approximation</option>
-<option value="spline">Thin Plate Spline</option>
-</select>
+  <div class="section">
+   <h4>Online rainfall data</h4>
+   <label>Analysis year</label>
+   <select id="year"></select>
 
-<div class="row">
-<div>
-<label>IDW power</label>
-<input id="power" type="number" value="2" min="1" max="5" step=".5">
-</div>
-<div>
-<label>Grid resolution</label>
-<select id="resolution">
-<option value="25">25 × 25</option>
-<option value="40" selected>40 × 40</option>
-<option value="60">60 × 60</option>
-</select>
-</div>
-</div>
+   <label>Rainfall dataset</label>
+   <select id="dataset">
+    <option value="era5">ERA5 Reanalysis</option>
+    <option value="ecmwf_ifs">ECMWF IFS</option>
+   </select>
+   <div id="fetchStatus" class="status">Waiting for EA boundary data...</div>
+  </div>
 
-<label>Validation</label>
-<select id="validation">
-<option value="holdout">80/20 Holdout</option>
-<option value="loocv">Leave One Out</option>
-</select>
+  <div class="section">
+   <h4>Interpolation configuration</h4>
+   <label>Interpolation method</label>
+   <select id="method">
+    <option value="idw">Inverse Distance Weighting (IDW)</option>
+    <option value="trend">Polynomial Trend</option>
+    <option value="natural">Delaunay Linear Approximation</option>
+    <option value="spline">Thin Plate Spline</option>
+   </select>
 
-<label>
-<input type="checkbox" id="showStations" checked style="width:auto">
- Show station locations
-</label>
+   <div class="row">
+    <div>
+     <label>IDW power</label>
+     <input id="power" type="number" value="2" min="1" max="5" step=".5">
+    </div>
+    <div>
+     <label>Grid resolution</label>
+     <select id="resolution">
+      <option value="25">25 × 25</option>
+      <option value="40" selected>40 × 40</option>
+      <option value="60">60 × 60</option>
+     </select>
+    </div>
+   </div>
 
-<label>
-<input type="checkbox" id="showSurface" checked style="width:auto">
- Show interpolation surface
-</label>
+   <label>Validation</label>
+   <select id="validation">
+    <option value="holdout">80/20 Holdout</option>
+    <option value="loocv">Leave One Out</option>
+   </select>
 
-<button id="refresh" style="width:100%;margin-top:10px">
-REFRESH ANALYSIS
-</button>
-</div>
+   <label><input type="checkbox" id="showStations" checked style="width:auto"> Show stations inside selected area</label>
+   <label><input type="checkbox" id="showSurface" checked style="width:auto"> Show interpolation surface</label>
 
-<div class="section">
-<h4>Basemap</h4>
-<select id="basemap">
-<option value="osm">OpenStreetMap</option>
-<option value="satellite">Esri Satellite</option>
-<option value="light">Carto Light</option>
-</select>
-</div>
+   <button id="refresh" style="width:100%;margin-top:10px">REFRESH ANALYSIS</button>
+  </div>
 
-<div class="hint">
-<strong>Data provenance</strong><br>
-Source: Open-Meteo Historical Weather API.<br>
-Model: ERA5 / ECMWF IFS.<br>
-Variable: Daily precipitation sum (mm).<br>
-Temporal aggregation: Annual total.<br>
-Spatial sampling: Meteorological station coordinates.
-<br><br>
-Reanalysis estimates are not direct rain-gauge observations.
-</div>
+  <div class="section">
+   <h4>Basemap</h4>
+   <select id="basemap">
+    <option value="osm">OpenStreetMap</option>
+    <option value="satellite">Esri Satellite</option>
+    <option value="light">Carto Light</option>
+    <option value="terrain">Esri Terrain</option>
+   </select>
+  </div>
 
-<footer>
-Produced by Ansu Singhateh<br>
-GIS Analyst | GIS-Cartography Unit | Gambia Bureau of Statistics
-</footer>
+  <div class="hint">
+   <strong>Data provenance</strong><br>
+   EA boundaries: Census_EAs_Geo.json, GitHub repository.<br>
+   Rainfall: Open-Meteo Historical Weather API.<br>
+   Variable: Daily precipitation sum (mm).<br>
+   Temporal aggregation: Annual total.<br><br>
+   Rainfall interpolation uses the available regional station locations. The displayed surface is clipped to the selected administrative boundary. Reanalysis estimates are not direct rain-gauge observations.
+  </div>
 
-</div>
+  <footer>
+   Produced by Ansu Singhateh<br>
+   GIS Analyst | GIS / Cartography Unit | Gambia Bureau of Statistics
+  </footer>
+ </div>
 </section>
 
-<!-- MAP PANEL -->
+<!-- CENTRE: MAP -->
 <section class="panel">
-<div class="panel-header">
-<h3>02 / SPATIAL INTERPOLATION MAP</h3>
-<p>The Gambia • Annual rainfall distribution</p>
-</div>
-
-<div class="map-wrap">
-<div id="map"></div>
-<div class="map-title">
-<strong>THE GAMBIA | RAINFALL INTELLIGENCE</strong>
-<span id="mapInfo">Waiting for online data...</span>
-</div>
-<div class="legend">
-<strong>Annual rainfall (mm)</strong>
-<div class="gradient"></div>
-<span id="minLegend">Low</span>
-<span style="float:right" id="maxLegend">High</span>
-</div>
-</div>
+ <div class="panel-header">
+  <h3>02 / SPATIAL INTERPOLATION MAP</h3>
+  <p id="mapSubtitle">The Gambia • Select an administrative area</p>
+ </div>
+ <div class="map-wrap">
+  <div id="map"></div>
+  <div class="map-title">
+   <strong>THE GAMBIA | RAINFALL INTELLIGENCE</strong>
+   <span id="mapInfo">Waiting for data...</span>
+  </div>
+  <div class="legend">
+   <strong>Annual rainfall (mm)</strong>
+   <div class="gradient"></div>
+   <span id="minLegend">Low</span>
+   <span style="float:right" id="maxLegend">High</span>
+  </div>
+ </div>
 </section>
 
-<!-- RIGHT PANEL -->
+<!-- RIGHT: ANALYTICS -->
 <section class="panel">
-<div class="panel-header">
-<h3>03 / ANALYTICS & VALIDATION</h3>
-<p>Rainfall statistics and model diagnostics</p>
-</div>
+ <div class="panel-header">
+  <h3>03 / ANALYTICS & VALIDATION</h3>
+  <p>Rainfall statistics and model diagnostics</p>
+ </div>
+ <div class="scroll">
+  <div class="kpis">
+   <div class="kpi"><small>AVAILABLE STATIONS</small><strong id="stationCount">0</strong></div>
+   <div class="kpi"><small>MEAN RAINFALL</small><strong id="meanRain">—</strong></div>
+   <div class="kpi"><small>RMSE</small><strong id="rmse">—</strong></div>
+   <div class="kpi"><small>MEAN BIAS</small><strong id="bias">—</strong></div>
+   <div class="kpi"><small>SELECTED EAs</small><strong id="eaCount">—</strong></div>
+   <div class="kpi"><small>STATIONS IN AREA</small><strong id="localStationCount">—</strong></div>
+  </div>
 
-<div class="scroll">
+  <div class="section">
+   <h4>Station rainfall distribution</h4>
+   <div class="chart"><canvas id="rainChart"></canvas></div>
+  </div>
 
-<div class="kpis">
-<div class="kpi">
-<small>STATIONS</small>
-<strong id="stationCount">0</strong>
-</div>
-<div class="kpi">
-<small>MEAN RAINFALL</small>
-<strong id="meanRain">—</strong>
-</div>
-<div class="kpi">
-<small>RMSE</small>
-<strong id="rmse">—</strong>
-</div>
-<div class="kpi">
-<small>MEAN BIAS</small>
-<strong id="bias">—</strong>
-</div>
-</div>
+  <div class="section">
+   <h4>Validation diagnostics</h4>
+   <div class="chart"><canvas id="errorChart"></canvas></div>
+   <div class="hint" id="validationInfo">Validation metrics will appear after retrieval.</div>
+  </div>
 
-<div class="section">
-<h4>Station rainfall distribution</h4>
-<div class="chart">
-<canvas id="rainChart"></canvas>
-</div>
-</div>
+  <div class="section">
+   <h4>Station rainfall records</h4>
+   <div style="overflow:auto">
+    <table>
+     <thead><tr><th>Station</th><th>Rainfall (mm)</th></tr></thead>
+     <tbody id="stationTable"><tr><td colspan="2">Waiting for data...</td></tr></tbody>
+    </table>
+   </div>
+  </div>
 
-<div class="section">
-<h4>Validation diagnostics</h4>
-<div class="chart">
-<canvas id="errorChart"></canvas>
-</div>
-<div class="hint" id="validationInfo">
-Validation metrics will appear after retrieval.
-</div>
-</div>
+  <div class="section">
+   <h4>Scientific interpretation</h4>
+   <div class="hint">
+    The rainfall surface is displayed only inside the selected LGA, district or ward boundary. The interpolation model continues to use the available regional rainfall locations, including locations outside the selected area. This provides spatial context where the selected area has few or no stations.
+   </div>
+  </div>
 
-<div class="section">
-<h4>Station rainfall records</h4>
-<div style="overflow:auto">
-<table>
-<thead>
-<tr>
-<th>Station</th>
-<th>Rainfall (mm)</th>
-</tr>
-</thead>
-<tbody id="stationTable">
-<tr><td colspan="2">Loading...</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-
-<div class="section">
-<h4>Scientific interpretation</h4>
-<div class="hint">
-Interpolation estimates rainfall between sampling locations.
-The accuracy of the output depends on station distribution,
-spatial resolution, climatic variability and model selection.
-Validation should be performed using independent observations
-where available.
-</div>
-</div>
-
-<footer>
-SILKYSINGZ GEOAI • Research and educational use
-</footer>
-
-</div>
+  <footer>SILKYSINGZ GEOAI • Research and educational use</footer>
+ </div>
 </section>
 
 </main>
 
 <script>
-/* ============================================================
-   SILKYSINGZ GEOAI
-   THE GAMBIA RAINFALL INTERPOLATION INTELLIGENCE
+/* =========================================================
+   CONFIGURATION
+========================================================= */
 
-   AUTOMATIC DATA RETRIEVAL
-   Open-Meteo Historical Weather API
-   ERA5 / ECMWF IFS
-============================================================ */
+const EA_URL =
+ "https://raw.githubusercontent.com/silkysingz94-oss/Rainfall-Interpolation/main/Census_EAs_Geo.json";
 
 const stations = [
  {name:"Banjul",lat:13.4549,lon:-16.5790},
@@ -482,846 +273,753 @@ const stations = [
  {name:"Yundum",lat:13.3500,lon:-16.6300}
 ];
 
+let eaData=null;
+let allFeatures=[];
+let selectedFeatures=[];
 let observations=[];
 let surface=null;
 let markers=L.layerGroup();
-let rainChart=null;
-let errorChart=null;
+let boundaryLayer=L.geoJSON(null);
+let rainChart=null,errorChart=null;
+let currentBounds=null;
 
-const map=L.map("map",{
- zoomControl:true,
- preferCanvas:true
-}).setView([13.45,-15.45],8);
-
-const layers={
- osm:L.tileLayer(
- "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
- {attribution:"© OpenStreetMap",maxZoom:19}
- ),
- satellite:L.tileLayer(
- "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
- {attribution:"© Esri",maxZoom:18}
- ),
- light:L.tileLayer(
- "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_5hhb_1_8dda287f1ba21da300e7b42c",
- {attribution:"© CARTO",maxZoom:19}
- )
-};
-
-let base=layers.osm.addTo(map);
-markers.addTo(map);
-map.fitBounds([[13.0,-17.2],[13.9,-13.7]]);
-
-document.getElementById("basemap").onchange=e=>{
- map.removeLayer(base);
- base=layers[e.target.value].addTo(map);
-};
-
-/* YEAR SELECTOR */
-
-const yearSelect=document.getElementById("year");
-for(let y=2025;y>=1950;y--){
- const opt=document.createElement("option");
- opt.value=y;
- opt.textContent=y;
- yearSelect.appendChild(opt);
-}
-yearSelect.value="2025";
-
-/* UTILITIES */
-
+const $=id=>document.getElementById(id);
 const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
 
-function setStatus(message){
- document.getElementById("fetchStatus").textContent=message;
+function setStatus(id,msg){$(id).textContent=msg}
+function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
+function clean(v){return String(v??"").trim()}
+function uniqueSorted(a){return [...new Set(a.map(clean).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
+
+function property(feature,names){
+ const p=feature.properties||{};
+ for(const n of names){
+  if(p[n]!==undefined&&p[n]!==null&&clean(p[n])!=="")return p[n];
+ }
+ return "";
 }
 
-function sleep(ms){
- return new Promise(resolve=>setTimeout(resolve,ms));
-}
+function lgaName(f){return clean(property(f,["lganame","LGA_NAME","lga_name","LGA","lga"]))}
+function districtName(f){return clean(property(f,["distname","DIST_NAME","district_name","District","district"]))}
+function wardName(f){return clean(property(f,["wardname","WARD_NAME","ward_name","Ward","ward"]))}
 
-/* ============================================================
-   AUTOMATIC ONLINE DATA FETCH
-============================================================ */
+/* =========================================================
+   MAP AND BASEMAPS
+========================================================= */
 
-async function fetchRainfall(){
+const map=L.map("map",{zoomControl:true,preferCanvas:true}).setView([13.45,-15.45],8);
 
- const year=Number(yearSelect.value);
- const model=document.getElementById("dataset").value;
- const btn=document.getElementById("refresh");
+const basemaps={
+ osm:L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap",maxZoom:19}),
+ satellite:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{attribution:"© Esri",maxZoom:18}),
+ light:L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{attribution:"© CARTO",maxZoom:19}),
+ terrain:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}",{attribution:"© Esri",maxZoom:13})
+};
 
- btn.disabled=true;
+let activeBase=basemaps.osm.addTo(map);
+markers.addTo(map);
+boundaryLayer.addTo(map);
 
+$("basemap").onchange=e=>{
+ map.removeLayer(activeBase);
+ activeBase=basemaps[e.target.value].addTo(map);
+};
+
+/* =========================================================
+   LOAD EA GEOJSON
+========================================================= */
+
+async function loadEAs(){
+ setStatus("eaStatus","Downloading Census_EAs_Geo.json...");
  try{
+  const response=await fetch(EA_URL,{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  eaData=await response.json();
 
-  observations=[];
+  if(!eaData.features||!Array.isArray(eaData.features)){
+   throw new Error("The file is not a valid GeoJSON FeatureCollection.");
+  }
 
-  setStatus(
-   "Connecting to Open-Meteo Historical Weather API...\n"+
-   "Retrieving daily rainfall for "+year+"."
+  allFeatures=eaData.features.filter(f=>f.geometry&&f.properties);
+  if(!allFeatures.length)throw new Error("No valid EA features were found.");
+
+  populateLGA();
+
+  setStatus("eaStatus",
+   "EA GeoJSON loaded successfully.\n"+
+   "Enumeration Areas: "+allFeatures.length.toLocaleString()+
+   "\nAdministrative fields: "+allFeatures.filter(f=>lgaName(f)).length.toLocaleString()+
+   "\nSource: Census_EAs_Geo.json"
   );
 
-  const startDate=year+"-01-01";
-  const endDate=year+"-12-31";
+  updateSelection();
+ }catch(err){
+  setStatus("eaStatus","EA DATA ERROR\n"+err.message+
+   "\nCheck that Census_EAs_Geo.json is available in the repository.");
+ }
+}
+
+function setOptions(select,items,firstLabel){
+ select.innerHTML="";
+ const first=document.createElement("option");
+ first.value="";
+ first.textContent=firstLabel;
+ select.appendChild(first);
+ items.forEach(v=>{
+  const o=document.createElement("option");
+  o.value=v;o.textContent=v;
+  select.appendChild(o);
+ });
+}
+
+function populateLGA(){
+ setOptions($("lga"),uniqueSorted(allFeatures.map(lgaName)),"All LGAs");
+ setOptions($("district"),[],"All districts");
+ setOptions($("ward"),[],"All wards");
+ $("district").disabled=true;
+ $("ward").disabled=true;
+}
+
+function populateDistrict(){
+ const lga=$("lga").value;
+ const features=allFeatures.filter(f=>!lga||lgaName(f)===lga);
+ setOptions($("district"),uniqueSorted(features.map(districtName)),"All districts");
+ $("district").disabled=!lga;
+ populateWard();
+}
+
+function populateWard(){
+ const lga=$("lga").value;
+ const district=$("district").value;
+ const features=allFeatures.filter(f=>
+  (!lga||lgaName(f)===lga)&&
+  (!district||districtName(f)===district)
+ );
+ setOptions($("ward"),uniqueSorted(features.map(wardName)),"All wards");
+ $("ward").disabled=!district;
+}
+
+function getSelectedFeatures(){
+ const lga=$("lga").value;
+ const district=$("district").value;
+ const ward=$("ward").value;
+
+ return allFeatures.filter(f=>
+  (!lga||lgaName(f)===lga)&&
+  (!district||districtName(f)===district)&&
+  (!ward||wardName(f)===ward)
+ );
+}
+
+/* =========================================================
+   AREA GEOMETRY / EXTENT
+========================================================= */
+
+function coordinatesOfGeometry(g){
+ if(!g)return [];
+ const out=[];
+ function walk(v){
+  if(!Array.isArray(v))return;
+  if(typeof v[0]==="number"&&typeof v[1]==="number"){
+   out.push(v);return;
+  }
+  v.forEach(walk);
+ }
+ walk(g.coordinates);
+ return out;
+}
+
+function getBounds(features){
+ let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+ features.forEach(f=>{
+  coordinatesOfGeometry(f.geometry).forEach(c=>{
+   minX=Math.min(minX,c[0]);maxX=Math.max(maxX,c[0]);
+   minY=Math.min(minY,c[1]);maxY=Math.max(maxY,c[1]);
+  });
+ });
+ if(!Number.isFinite(minX))return null;
+ return L.latLngBounds([minY,minX],[maxY,maxX]);
+}
+
+function areaLabel(){
+ const parts=[$("lga").value,$("district").value,$("ward").value].filter(Boolean);
+ return parts.length?parts.join(" / "):"The Gambia";
+}
+
+function updateSelection(){
+ if(!allFeatures.length)return;
+
+ selectedFeatures=getSelectedFeatures();
+ currentBounds=getBounds(selectedFeatures);
+
+ boundaryLayer.clearLayers();
+ markers.clearLayers();
+ clearSurface();
+
+ if(!selectedFeatures.length){
+  setStatus("eaStatus","No EA polygons match the selected administrative filters.");
+  return;
+ }
+
+ boundaryLayer=L.geoJSON({
+  type:"FeatureCollection",
+  features:selectedFeatures
+ },{
+  style:{
+   color:"#CE1126",weight:1.5,opacity:.95,
+   fillColor:"#CE1126",fillOpacity:.025
+  }
+ }).addTo(map);
+
+ if(currentBounds&&currentBounds.isValid()){
+  map.fitBounds(currentBounds,{padding:[20,20],maxZoom:13});
+ }
+
+ $("eaCount").textContent=selectedFeatures.length.toLocaleString();
+ $("mapSubtitle").textContent=areaLabel()+" • EA boundary";
+ $("mapInfo").textContent=areaLabel()+" • "+selectedFeatures.length+" EAs";
+
+ setStatus("eaStatus",
+  "Selected area: "+areaLabel()+
+  "\nSelected Enumeration Areas: "+selectedFeatures.length.toLocaleString()+
+  "\nMap boundary updated from EA GeoJSON."
+ );
+
+ // Re-display the existing model, but apply the new area mask.
+ if(observations.length)updateDashboard();
+}
+
+$("lga").onchange=()=>{
+ populateDistrict();
+ updateSelection();
+};
+$("district").onchange=()=>{
+ populateWard();
+ updateSelection();
+};
+$("ward").onchange=updateSelection;
+
+$("resetArea").onclick=()=>{
+ $("lga").value="";
+ populateDistrict();
+ updateSelection();
+};
+
+$("zoomArea").onclick=()=>{
+ if(currentBounds&&currentBounds.isValid())map.fitBounds(currentBounds,{padding:[20,20]});
+};
+
+/* =========================================================
+   YEAR SELECTOR
+========================================================= */
+
+for(let y=2025;y>=1950;y--){
+ const o=document.createElement("option");
+ o.value=y;o.textContent=y;
+ $("year").appendChild(o);
+}
+$("year").value="2025";
+
+/* =========================================================
+   ONLINE RAINFALL RETRIEVAL
+========================================================= */
+
+async function fetchRainfall(){
+ const year=Number($("year").value);
+ const model=$("dataset").value;
+ const btn=$("refresh");
+ btn.disabled=true;
+ observations=[];
+
+ try{
+  setStatus("fetchStatus","Connecting to Open-Meteo...\nRetrieving annual rainfall for "+year+".");
 
   for(let i=0;i<stations.length;i++){
-
    const s=stations[i];
-
-   const url=new URL(
-    "https://archive-api.open-meteo.com/v1/archive"
-   );
+   const url=new URL("https://archive-api.open-meteo.com/v1/archive");
 
    url.search=new URLSearchParams({
-    latitude:s.lat,
-    longitude:s.lon,
-    start_date:startDate,
-    end_date:endDate,
+    latitude:s.lat,longitude:s.lon,
+    start_date:year+"-01-01",
+    end_date:year+"-12-31",
     daily:"precipitation_sum",
     timezone:"Africa/Banjul",
     precipitation_unit:"mm",
     models:model
    }).toString();
 
-   let response=null;
-   let data=null;
-   let error=null;
-
+   let data=null,lastError=null;
    for(let attempt=0;attempt<3;attempt++){
-
     try{
-
-     response=await fetch(url.toString());
-
-     if(!response.ok){
-      throw new Error("HTTP "+response.status);
-     }
-
-     data=await response.json();
-
-     if(data.error){
-      throw new Error(data.reason);
-     }
-
-     break;
-
+     const response=await fetch(url.toString());
+     if(!response.ok)throw new Error("HTTP "+response.status);
+     const json=await response.json();
+     if(json.error)throw new Error(json.reason||"API error");
+     data=json;break;
     }catch(e){
-     error=e;
+     lastError=e;
      await sleep(700*(attempt+1));
     }
    }
 
-   if(!data){
-    throw new Error(
-     "Unable to retrieve "+s.name+": "+
-     (error?.message||"Unknown network error")
-    );
-   }
+   if(!data)throw new Error(s.name+": "+(lastError?.message||"Request failed"));
 
    const values=data.daily?.precipitation_sum||[];
-
-   const valid=values.filter(
-    v=>v!==null&&Number.isFinite(Number(v))
-   );
-
-   if(!valid.length){
-    throw new Error("No valid daily data for "+s.name);
-   }
-
-   const total=valid.reduce(
-    (sum,v)=>sum+Number(v),0
-   );
+   const valid=values.filter(v=>v!==null&&Number.isFinite(Number(v)));
+   if(!valid.length)throw new Error("No valid rainfall data for "+s.name);
 
    observations.push({
-    name:s.name,
-    lat:s.lat,
-    lon:s.lon,
-    rainfall:total,
+    name:s.name,lat:s.lat,lon:s.lon,
+    rainfall:valid.reduce((a,v)=>a+Number(v),0),
     validDays:valid.length
    });
 
-   setStatus(
+   setStatus("fetchStatus",
     "Downloading "+(i+1)+"/"+stations.length+
     "\nStation: "+s.name+
-    "\nAnnual rainfall: "+total.toFixed(1)+" mm"
+    "\nAnnual rainfall: "+observations[i].rainfall.toFixed(1)+" mm"
    );
-
-   await sleep(200);
+   await sleep(150);
   }
 
-  setStatus(
-   "Online rainfall retrieval completed.\n"+
-   "Year: "+year+
+  setStatus("fetchStatus",
+   "Rainfall retrieval completed.\nYear: "+year+
    "\nModel: "+model+
-   "\nStation locations: "+observations.length+
-   "\nSource: Open-Meteo Historical Weather API."
+   "\nRegional rainfall locations: "+observations.length+
+   "\nThe displayed output will be clipped to the selected EA boundary."
   );
 
   updateDashboard();
 
  }catch(e){
-
-  setStatus(
-   "DATA RETRIEVAL ERROR\n"+
-   e.message+
-   "\nCheck your internet connection and API availability."
-  );
-
+  setStatus("fetchStatus","DATA RETRIEVAL ERROR\n"+e.message);
  }finally{
-
   btn.disabled=false;
-
  }
 }
 
-/* ============================================================
-   SPATIAL COORDINATES
-============================================================ */
+/* =========================================================
+   INTERPOLATION
+========================================================= */
 
-function xy(s){
- return [
-  (s.lon+15.5)*100,
-  (s.lat-13.45)*100
- ];
-}
-
-/* ============================================================
-   MATRIX SOLVER
-============================================================ */
+function xy(s){return [(s.lon+15.5)*100,(s.lat-13.45)*100]}
 
 function solve(A,b){
-
  const n=b.length;
-
  A=A.map((r,i)=>r.slice().concat(b[i]));
-
  for(let i=0;i<n;i++){
-
   let max=i;
-
-  for(let j=i+1;j<n;j++){
-   if(Math.abs(A[j][i])>Math.abs(A[max][i])){
-    max=j;
-   }
-  }
-
+  for(let j=i+1;j<n;j++)if(Math.abs(A[j][i])>Math.abs(A[max][i]))max=j;
   [A[i],A[max]]=[A[max],A[i]];
-
-  if(Math.abs(A[i][i])<1e-10){
-   A[i][i]=1e-10;
-  }
-
+  if(Math.abs(A[i][i])<1e-10)A[i][i]=1e-10;
   const d=A[i][i];
-
-  for(let k=i;k<=n;k++){
-   A[i][k]/=d;
-  }
-
+  for(let k=i;k<=n;k++)A[i][k]/=d;
   for(let j=0;j<n;j++){
-
    if(j===i)continue;
-
    const f=A[j][i];
-
-   for(let k=i;k<=n;k++){
-    A[j][k]-=f*A[i][k];
-   }
+   for(let k=i;k<=n;k++)A[j][k]-=f*A[i][k];
   }
  }
-
  return A.map(r=>r[n]);
 }
 
-/* ============================================================
-   INTERPOLATION MODELS
-============================================================ */
-
 function predictor(data,method,power){
-
  if(method==="idw"){
-
   return p=>{
-
-   let numerator=0;
-   let denominator=0;
-
+   let num=0,den=0;
    for(const s of data){
-
-    const q=xy(s);
-
-    const d=Math.hypot(
-     p[0]-q[0],
-     p[1]-q[1]
-    );
-
+    const q=xy(s),d=Math.hypot(p[0]-q[0],p[1]-q[1]);
     if(d<1e-8)return s.rainfall;
-
     const w=1/Math.pow(d,power);
-
-    numerator+=w*s.rainfall;
-    denominator+=w;
+    num+=w*s.rainfall;den+=w;
    }
-
-   return numerator/denominator;
+   return num/den;
   };
  }
 
  if(method==="trend"){
-
   const X=data.map(s=>{
-
    const [x,y]=xy(s);
-
-   return [
-    1,x,y,
-    x*x,x*y,y*y
-   ];
+   return [1,x,y,x*x,x*y,y*y];
   });
-
-  const n=6;
-
-  const A=Array.from(
-   {length:n},
-   ()=>Array(n).fill(0)
-  );
-
-  const b=Array(n).fill(0);
-
-  X.forEach((r,i)=>{
-
-   r.forEach((v,j)=>{
-
-    b[j]+=v*data[i].rainfall;
-
-    r.forEach((w,k)=>{
-     A[j][k]+=v*w;
-    });
-
-   });
-
-  });
-
+  const n=6,A=Array.from({length:n},()=>Array(n).fill(0)),b=Array(n).fill(0);
+  X.forEach((r,i)=>r.forEach((v,j)=>{
+   b[j]+=v*data[i].rainfall;
+   r.forEach((w,k)=>A[j][k]+=v*w);
+  }));
   const c=solve(A,b);
-
-  return p=>
-   c[0]+c[1]*p[0]+c[2]*p[1]+
-   c[3]*p[0]**2+c[4]*p[0]*p[1]+
-   c[5]*p[1]**2;
+  return p=>c[0]+c[1]*p[0]+c[2]*p[1]+c[3]*p[0]**2+c[4]*p[0]*p[1]+c[5]*p[1]**2;
  }
 
  if(method==="natural"){
-
-  const points=data.map(xy);
-  const values=data.map(s=>s.rainfall);
-
+  const points=data.map(xy),values=data.map(s=>s.rainfall);
   const delaunay=d3.Delaunay.from(points);
-
   return p=>{
-
    const t=delaunay.find(p[0],p[1]);
-
    const tri=delaunay.triangles;
-
    for(let i=0;i<tri.length;i+=3){
-
-    const a=tri[i];
-    const b=tri[i+1];
-    const c=tri[i+2];
-
-    const A=points[a];
-    const B=points[b];
-    const C=points[c];
-
-    const den=
-     (B[1]-C[1])*(A[0]-C[0])+
-     (C[0]-B[0])*(A[1]-C[1]);
-
+    const a=tri[i],b=tri[i+1],c=tri[i+2];
+    const A=points[a],B=points[b],C=points[c];
+    const den=(B[1]-C[1])*(A[0]-C[0])+(C[0]-B[0])*(A[1]-C[1]);
     if(Math.abs(den)<1e-9)continue;
-
-    const u=(
-     (B[1]-C[1])*(p[0]-C[0])+
-     (C[0]-B[0])*(p[1]-C[1])
-    )/den;
-
-    const v=(
-     (C[1]-A[1])*(p[0]-C[0])+
-     (A[0]-C[0])*(p[1]-C[1])
-    )/den;
-
+    const u=((B[1]-C[1])*(p[0]-C[0])+(C[0]-B[0])*(p[1]-C[1]))/den;
+    const v=((C[1]-A[1])*(p[0]-C[0])+(A[0]-C[0])*(p[1]-C[1]))/den;
     const w=1-u-v;
-
-    if(u>=0&&v>=0&&w>=0){
-
-     return (
-      u*values[a]+
-      v*values[b]+
-      w*values[c]
-     );
-    }
+    if(u>=0&&v>=0&&w>=0)return u*values[a]+v*values[b]+w*values[c];
    }
-
    return values[t];
   };
  }
 
- /* THIN PLATE SPLINE */
-
- const points=data.map(xy);
- const n=data.length;
-
- if(n<4){
-  return predictor(data,"idw",power);
- }
-
+ const points=data.map(xy),n=data.length;
+ if(n<4)return predictor(data,"idw",power);
  const phi=r=>r===0?0:r*r*Math.log(r);
-
- const K=Array.from(
-  {length:n+3},
-  ()=>Array(n+3).fill(0)
- );
-
+ const K=Array.from({length:n+3},()=>Array(n+3).fill(0));
  const b=Array(n+3).fill(0);
 
  for(let i=0;i<n;i++){
-
   for(let j=0;j<n;j++){
-
-   K[i][j]=phi(
-    Math.hypot(
-     points[i][0]-points[j][0],
-     points[i][1]-points[j][1]
-    )
-   );
+   K[i][j]=phi(Math.hypot(points[i][0]-points[j][0],points[i][1]-points[j][1]));
   }
-
   K[i][i]+=1e-7;
-
-  K[i][n]=1;
-  K[i][n+1]=points[i][0];
-  K[i][n+2]=points[i][1];
-
-  K[n][i]=1;
-  K[n+1][i]=points[i][0];
-  K[n+2][i]=points[i][1];
-
+  K[i][n]=1;K[i][n+1]=points[i][0];K[i][n+2]=points[i][1];
+  K[n][i]=1;K[n+1][i]=points[i][0];K[n+2][i]=points[i][1];
   b[i]=data[i].rainfall;
  }
-
  const c=solve(K,b);
-
  return p=>{
-
-  let z=
-   c[n]+c[n+1]*p[0]+c[n+2]*p[1];
-
-  for(let i=0;i<n;i++){
-
-   z+=c[i]*phi(
-    Math.hypot(
-     p[0]-points[i][0],
-     p[1]-points[i][1]
-    )
-   );
-  }
-
+  let z=c[n]+c[n+1]*p[0]+c[n+2]*p[1];
+  for(let i=0;i<n;i++)z+=c[i]*phi(Math.hypot(p[0]-points[i][0],p[1]-points[i][1]));
   return z;
  };
 }
 
-/* ============================================================
-   CROSS VALIDATION
-============================================================ */
+/* =========================================================
+   EXACT DISPLAY MASK USING EA POLYGON CLIPPING
+   The canvas clipping path follows the selected EA boundaries.
+========================================================= */
+
+function clearSurface(){
+ if(surface){map.removeLayer(surface);surface=null}
+}
+
+function rainfallColor(v,min,max){
+ const colors=[
+  [49,54,149],[69,117,180],[116,173,209],[224,243,248],
+  [255,255,191],[253,174,97],[244,109,67],[165,0,38]
+ ];
+ const t=Math.max(0,Math.min(1,(v-min)/(max-min||1)));
+ const x=t*(colors.length-1),i=Math.floor(x),f=x-i;
+ const a=colors[i],b=colors[Math.min(i+1,colors.length-1)];
+ return "rgb("+a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(",")+")";
+}
+
+function drawSurface(){
+ clearSurface();
+ if(!observations.length||!selectedFeatures.length||!currentBounds)return;
+ if(!$("showSurface").checked)return;
+
+ const method=$("method").value;
+ const power=Number($("power").value)||2;
+ const resolution=Number($("resolution").value);
+ const model=predictor(observations,method,power);
+
+ const south=currentBounds.getSouth(),north=currentBounds.getNorth();
+ const west=currentBounds.getWest(),east=currentBounds.getEast();
+ const width=500,height=500;
+
+ if(!(east>west&&north>south))return;
+
+ const canvas=document.createElement("canvas");
+ canvas.width=width;canvas.height=height;
+ const ctx=canvas.getContext("2d");
+
+ // Build one clipping path from the selected EA polygon rings.
+ const clipPath=new Path2D();
+
+ function addRing(ring){
+  if(!ring||ring.length<4)return;
+  ring.forEach((p,i)=>{
+   const x=(p[0]-west)/(east-west)*width;
+   const y=(north-p[1])/(north-south)*height;
+   if(i===0)clipPath.moveTo(x,y);
+   else clipPath.lineTo(x,y);
+  });
+  clipPath.closePath();
+ }
+
+ function addPolygon(poly){
+  if(!Array.isArray(poly))return;
+  poly.forEach(addRing);
+ }
+
+ selectedFeatures.forEach(f=>{
+  const g=f.geometry;
+  if(!g)return;
+  if(g.type==="Polygon")addPolygon(g.coordinates);
+  else if(g.type==="MultiPolygon")g.coordinates.forEach(addPolygon);
+ });
+
+ ctx.save();
+ ctx.clip(clipPath,"evenodd");
+
+ let values=[];
+ const cellW=width/resolution,cellH=height/resolution;
+
+ for(let row=0;row<resolution;row++){
+  for(let col=0;col<resolution;col++){
+   const x=(col+.5)*cellW,y=(row+.5)*cellH;
+   const lon=west+(x/width)*(east-west);
+   const lat=north-(y/height)*(north-south);
+   const value=model([(lon+15.5)*100,(lat-13.45)*100]);
+   if(!Number.isFinite(value))continue;
+   values.push(value);
+   ctx.fillStyle=rainfallColor(value,0,1);
+   ctx.fillRect(col*cellW,row*cellH,cellW+1,cellH+1);
+  }
+ }
+
+ if(values.length){
+  const min=Math.min(...values),max=Math.max(...values);
+  document.getElementById("minLegend").textContent=min.toFixed(0)+" mm";
+  document.getElementById("maxLegend").textContent=max.toFixed(0)+" mm";
+
+  // Repaint with the actual value range.
+  ctx.clearRect(0,0,width,height);
+  for(let row=0;row<resolution;row++){
+   for(let col=0;col<resolution;col++){
+    const x=(col+.5)*cellW,y=(row+.5)*cellH;
+    const lon=west+(x/width)*(east-west);
+    const lat=north-(y/height)*(north-south);
+    const value=model([(lon+15.5)*100,(lat-13.45)*100]);
+    if(!Number.isFinite(value))continue;
+    ctx.fillStyle=rainfallColor(value,min,max);
+    ctx.fillRect(col*cellW,row*cellH,cellW+1,cellH+1);
+   }
+  }
+ }
+ ctx.restore();
+
+ surface=L.imageOverlay(canvas.toDataURL("image/png"),[[south,west],[north,east]],{
+  opacity:.78,interactive:false
+ });
+ surface.addTo(map);
+}
+
+/* =========================================================
+   STATION-IN-AREA TEST
+========================================================= */
+
+function pointInRing(point,ring){
+ let inside=false;
+ const x=point[0],y=point[1];
+ for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+  const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];
+  const intersect=((yi>y)!==(yj>y))&&
+   (x<(xj-xi)*(y-yi)/(yj-yi+1e-30)+xi);
+  if(intersect)inside=!inside;
+ }
+ return inside;
+}
+
+function pointInPolygonCoords(point,poly){
+ if(!poly||!poly.length||!pointInRing(point,poly[0]))return false;
+ for(let i=1;i<poly.length;i++){
+  if(pointInRing(point,poly[i]))return false;
+ }
+ return true;
+}
+
+function pointInFeature(point,feature){
+ const g=feature.geometry;
+ if(!g)return false;
+ if(g.type==="Polygon")return pointInPolygonCoords(point,g.coordinates);
+ if(g.type==="MultiPolygon")return g.coordinates.some(p=>pointInPolygonCoords(point,p));
+ return false;
+}
+
+function isInsideSelectedArea(s){
+ return selectedFeatures.some(f=>pointInFeature([s.lon,s.lat],f));
+}
+
+/* =========================================================
+   STATION MARKERS
+========================================================= */
+
+function drawMarkers(){
+ markers.clearLayers();
+ if(!$("showStations").checked||!observations.length)return;
+
+ const local=observations.filter(isInsideSelectedArea);
+ local.forEach(s=>{
+  L.circleMarker([s.lat,s.lon],{
+   radius:6,color:"white",weight:2,fillColor:"#CE1126",fillOpacity:1
+  }).bindTooltip(
+   s.name+"<br>Annual rainfall: "+s.rainfall.toFixed(1)+" mm"
+  ).addTo(markers);
+ });
+ $("localStationCount").textContent=local.length;
+}
+
+/* =========================================================
+   VALIDATION
+========================================================= */
 
 function seeded(seed){
-
  return ()=>{
-
   seed=(seed*1664525+1013904223)>>>0;
-
   return seed/4294967296;
  };
 }
 
 function calculateValidation(){
-
- const method=document.getElementById("method").value;
- const power=Number(document.getElementById("power").value)||2;
-
- const actual=[];
- const predicted=[];
-
+ const method=$("method").value;
+ const power=Number($("power").value)||2;
  const n=observations.length;
+ if(n<5)throw new Error("At least five locations are required.");
 
- if(n<5){
-  throw new Error("At least five locations are needed.");
- }
-
- let train;
- let test;
-
- if(document.getElementById("validation").value==="loocv"){
-
+ const actual=[],predicted=[];
+ if($("validation").value==="loocv"){
   for(let i=0;i<n;i++){
-
-   train=observations.filter((_,j)=>j!==i);
-   test=observations[i];
-
-   const model=predictor(train,method,power);
-
+   const train=observations.filter((_,j)=>j!==i);
+   const test=observations[i];
+   predicted.push(predictor(train,method,power)(xy(test)));
    actual.push(test.rainfall);
-   predicted.push(model(xy(test)));
   }
-
  }else{
-
-  const indices=observations.map((_,i)=>i);
-  const random=seeded(42);
-
-  for(let i=indices.length-1;i>0;i--){
-
+  const ids=observations.map((_,i)=>i),random=seeded(42);
+  for(let i=ids.length-1;i>0;i--){
    const j=Math.floor(random()*(i+1));
-
-   [indices[i],indices[j]]=
-   [indices[j],indices[i]];
+   [ids[i],ids[j]]=[ids[j],ids[i]];
   }
-
   const holdout=Math.max(1,Math.round(n*.2));
-
-  const ids=new Set(indices.slice(0,holdout));
-
-  train=observations.filter((_,i)=>!ids.has(i));
-  test=observations.filter((_,i)=>ids.has(i));
-
+  const testIds=new Set(ids.slice(0,holdout));
+  const train=observations.filter((_,i)=>!testIds.has(i));
+  const test=observations.filter((_,i)=>testIds.has(i));
   const model=predictor(train,method,power);
-
   test.forEach(s=>{
    actual.push(s.rainfall);
    predicted.push(model(xy(s)));
   });
  }
-
- const errors=actual.map(
-  (v,i)=>predicted[i]-v
- );
-
+ const errors=actual.map((v,i)=>predicted[i]-v);
  return {
   rmse:Math.sqrt(mean(errors.map(e=>e*e))),
   mae:mean(errors.map(Math.abs)),
-  bias:mean(errors),
-  count:errors.length
+  bias:mean(errors),count:errors.length
  };
 }
 
-/* ============================================================
-   COLOR RAMP
-============================================================ */
-
-function rainfallColor(v,min,max){
-
- const colors=[
-  [49,54,149],
-  [69,117,180],
-  [116,173,209],
-  [224,243,248],
-  [255,255,191],
-  [253,174,97],
-  [244,109,67],
-  [165,0,38]
- ];
-
- const t=Math.max(
-  0,Math.min(1,(v-min)/(max-min||1))
- );
-
- const x=t*(colors.length-1);
-
- const i=Math.floor(x);
- const f=x-i;
-
- const a=colors[i];
- const b=colors[Math.min(i+1,colors.length-1)];
-
- return "rgb("+a.map(
-  (v,j)=>Math.round(v+(b[j]-v)*f)
- ).join(",")+")";
-}
-
-/* ============================================================
-   INTERPOLATION SURFACE
-============================================================ */
-
-function drawSurface(){
-
- if(surface){
-  map.removeLayer(surface);
- }
-
- const method=document.getElementById("method").value;
- const power=Number(document.getElementById("power").value)||2;
- const resolution=Number(document.getElementById("resolution").value);
-
- const model=predictor(observations,method,power);
-
- const minLat=13.0;
- const maxLat=13.9;
- const minLon=-17.2;
- const maxLon=-13.7;
-
- const cells=[];
- const values=[];
-
- for(let y=0;y<resolution;y++){
-
-  for(let x=0;x<resolution;x++){
-
-   const lat=minLat+(y+.5)*(maxLat-minLat)/resolution;
-   const lon=minLon+(x+.5)*(maxLon-minLon)/resolution;
-
-   const value=model([
-    (lon+15.5)*100,
-    (lat-13.45)*100
-   ]);
-
-   if(Number.isFinite(value)){
-
-    cells.push({lat,lon,value});
-    values.push(value);
-   }
-  }
- }
-
- if(!values.length)return;
-
- const min=Math.min(...values);
- const max=Math.max(...values);
-
- document.getElementById("minLegend").textContent=min.toFixed(0)+" mm";
- document.getElementById("maxLegend").textContent=max.toFixed(0)+" mm";
-
- surface=L.layerGroup();
-
- const dx=(maxLon-minLon)/resolution;
- const dy=(maxLat-minLat)/resolution;
-
- cells.forEach(p=>{
-
-  L.rectangle([
-   [p.lat-dy/2,p.lon-dx/2],
-   [p.lat+dy/2,p.lon+dx/2]
-  ],{
-   stroke:false,
-   fillColor:rainfallColor(p.value,min,max),
-   fillOpacity:.65,
-   interactive:false
-  }).addTo(surface);
- });
-
- if(document.getElementById("showSurface").checked){
-  surface.addTo(map);
- }
-}
-
-/* ============================================================
-   STATION MARKERS
-============================================================ */
-
-function drawMarkers(){
-
- markers.clearLayers();
-
- if(!document.getElementById("showStations").checked)return;
-
- observations.forEach(s=>{
-
-  L.circleMarker(
-   [s.lat,s.lon],
-   {
-    radius:6,
-    color:"white",
-    weight:2,
-    fillColor:"#CE1126",
-    fillOpacity:1
-   }
-  ).bindTooltip(
-   s.name+
-   "<br>Annual rainfall: "+
-   s.rainfall.toFixed(1)+" mm"
-  ).addTo(markers);
-
- });
-}
-
-/* ============================================================
-   CHARTS
-============================================================ */
+/* =========================================================
+   CHARTS AND DASHBOARD
+========================================================= */
 
 function drawCharts(metrics){
-
  if(rainChart)rainChart.destroy();
  if(errorChart)errorChart.destroy();
 
- rainChart=new Chart(
-  document.getElementById("rainChart"),
-  {
-   type:"bar",
-   data:{
-    labels:observations.map(s=>s.name),
-    datasets:[{
-     label:"Rainfall (mm)",
-     data:observations.map(s=>s.rainfall),
-     backgroundColor:"#0C1C8C"
-    }]
-   },
-   options:{
-    responsive:true,
-    maintainAspectRatio:false,
-    plugins:{legend:{display:false}},
-    scales:{
-     x:{ticks:{maxRotation:60,minRotation:40}},
-     y:{beginAtZero:true}
-    }
-   }
+ rainChart=new Chart($("rainChart"),{
+  type:"bar",
+  data:{
+   labels:observations.map(s=>s.name),
+   datasets:[{
+    label:"Rainfall (mm)",
+    data:observations.map(s=>s.rainfall),
+    backgroundColor:"#0C1C8C"
+   }]
+  },
+  options:{
+   responsive:true,maintainAspectRatio:false,
+   plugins:{legend:{display:false}},
+   scales:{x:{ticks:{maxRotation:60,minRotation:40}},y:{beginAtZero:true}}
   }
- );
+ });
 
- errorChart=new Chart(
-  document.getElementById("errorChart"),
-  {
-   type:"bar",
-   data:{
-    labels:["RMSE","MAE","Mean Bias"],
-    datasets:[{
-     label:"Error (mm)",
-     data:[metrics.rmse,metrics.mae,metrics.bias],
-     backgroundColor:["#CE1126","#0C1C8C","#3A7728"]
-    }]
-   },
-   options:{
-    responsive:true,
-    maintainAspectRatio:false,
-    plugins:{legend:{display:false}}
-   }
-  }
- );
+ errorChart=new Chart($("errorChart"),{
+  type:"bar",
+  data:{
+   labels:["RMSE","MAE","Mean Bias"],
+   datasets:[{
+    label:"Error (mm)",
+    data:[metrics.rmse,metrics.mae,metrics.bias],
+    backgroundColor:["#CE1126","#0C1C8C","#3A7728"]
+   }]
+  },
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}
+ });
 }
 
-/* ============================================================
-   UPDATE DASHBOARD
-============================================================ */
-
 function updateDashboard(){
+ if(!observations.length)return;
 
- if(observations.length<5)return;
+ $("stationCount").textContent=observations.length;
+ $("meanRain").textContent=mean(observations.map(s=>s.rainfall)).toFixed(1)+" mm";
+ $("eaCount").textContent=selectedFeatures.length.toLocaleString();
 
- const avg=mean(observations.map(s=>s.rainfall));
-
- document.getElementById("stationCount").textContent=
- observations.length;
-
- document.getElementById("meanRain").textContent=
- avg.toFixed(1)+" mm";
-
- const tbody=document.getElementById("stationTable");
-
+ const tbody=$("stationTable");
  tbody.innerHTML="";
-
  observations.forEach(s=>{
-
   const tr=document.createElement("tr");
-
-  const td1=document.createElement("td");
-  const td2=document.createElement("td");
-
-  td1.textContent=s.name;
-  td2.textContent=s.rainfall.toFixed(1);
-
-  tr.append(td1,td2);
-  tbody.appendChild(tr);
-
+  const a=document.createElement("td"),b=document.createElement("td");
+  a.textContent=s.name;b.textContent=s.rainfall.toFixed(1);
+  tr.append(a,b);tbody.appendChild(tr);
  });
 
  drawMarkers();
  drawSurface();
 
  try{
-
-  const metrics=calculateValidation();
-
-  document.getElementById("rmse").textContent=
-  metrics.rmse.toFixed(1)+" mm";
-
-  document.getElementById("bias").textContent=
-  metrics.bias.toFixed(1)+" mm";
-
-  document.getElementById("validationInfo").textContent=
-  "Validation observations: "+metrics.count+
-  ". RMSE: "+metrics.rmse.toFixed(2)+
-  " mm. MAE: "+metrics.mae.toFixed(2)+
-  " mm. Bias: "+metrics.bias.toFixed(2)+" mm.";
-
-  drawCharts(metrics);
-
+  const m=calculateValidation();
+  $("rmse").textContent=m.rmse.toFixed(1)+" mm";
+  $("bias").textContent=m.bias.toFixed(1)+" mm";
+  $("validationInfo").textContent=
+   "Validation observations: "+m.count+
+   ". RMSE: "+m.rmse.toFixed(2)+" mm."+
+   " MAE: "+m.mae.toFixed(2)+" mm."+
+   " Bias: "+m.bias.toFixed(2)+" mm.";
+  drawCharts(m);
  }catch(e){
-
-  document.getElementById("validationInfo").textContent=e.message;
-
+  $("validationInfo").textContent=e.message;
  }
 
- document.getElementById("mapInfo").textContent=
- document.getElementById("year").value+
- " • "+document.getElementById("dataset").value+
- " • Annual precipitation";
+ $("mapInfo").textContent=
+  areaLabel()+" • "+$("year").value+
+  " • "+$("dataset").value+" • Annual precipitation";
 
+ $("mapSubtitle").textContent=areaLabel()+" • Rainfall interpolation";
 }
 
-/* ============================================================
-   EVENT CONTROLS
-============================================================ */
+/* =========================================================
+   EVENTS
+========================================================= */
 
-document.getElementById("refresh").onclick=fetchRainfall;
+$("refresh").onclick=fetchRainfall;
+$("year").onchange=fetchRainfall;
+$("dataset").onchange=fetchRainfall;
 
-document.getElementById("year").onchange=fetchRainfall;
-document.getElementById("dataset").onchange=fetchRainfall;
+$("method").onchange=()=>{if(observations.length)updateDashboard()};
+$("power").onchange=()=>{if(observations.length)updateDashboard()};
+$("resolution").onchange=()=>{if(observations.length)drawSurface()};
+$("validation").onchange=()=>{if(observations.length)updateDashboard()};
 
-document.getElementById("method").onchange=()=>{
- if(observations.length)updateDashboard();
+$("showStations").onchange=drawMarkers;
+$("showSurface").onchange=()=>{
+ if(!$("showSurface").checked)clearSurface();
+ else if(observations.length)drawSurface();
 };
 
-document.getElementById("power").onchange=()=>{
- if(observations.length)updateDashboard();
-};
+/* =========================================================
+   STARTUP
+========================================================= */
 
-document.getElementById("resolution").onchange=()=>{
- if(observations.length)drawSurface();
-};
-
-document.getElementById("validation").onchange=()=>{
- if(observations.length)updateDashboard();
-};
-
-document.getElementById("showStations").onchange=drawMarkers;
-
-document.getElementById("showSurface").onchange=e=>{
- if(!surface)return;
- if(e.target.checked)surface.addTo(map);
- else map.removeLayer(surface);
-};
-
-/* ============================================================
-   AUTOMATIC STARTUP
-============================================================ */
-
-window.addEventListener("DOMContentLoaded",async()=>{
-
- setStatus(
-  "Automatically retrieving Gambia rainfall data...\n"+
-  "No manual upload or fetch button required."
- );
-
+async function startup(){
+ setStatus("fetchStatus","Loading EA boundaries before rainfall retrieval...");
+ await loadEAs();
+ if(!allFeatures.length)return;
  await fetchRainfall();
+}
 
-});
-
+startup();
 </script>
 </body>
 </html>
