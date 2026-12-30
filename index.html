@@ -176,7 +176,7 @@ footer{font-size:9px;color:#64748b;padding:9px;text-align:center;line-height:1.6
 
   <footer>
    Produced by Ansu Singhateh<br>
-   GIS Analyst | GIS / Cartography Unit | Gambia Bureau of Statistics
+   GIS Analyst | GIS-Cartography Unit | Gambia Bureau of Statistics
   </footer>
  </div>
 </section>
@@ -312,7 +312,7 @@ const map=L.map("map",{zoomControl:true,preferCanvas:true}).setView([13.45,-15.4
 const basemaps={
  osm:L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap",maxZoom:19}),
  satellite:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{attribution:"© Esri",maxZoom:18}),
- light:L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{attribution:"© CARTO",maxZoom:19}),
+ light:L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_5hhb_1_8dda287f1ba21da300e7b42c",{attribution:"© CARTO",maxZoom:19}),
  terrain:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}",{attribution:"© Esri",maxZoom:13})
 };
 
